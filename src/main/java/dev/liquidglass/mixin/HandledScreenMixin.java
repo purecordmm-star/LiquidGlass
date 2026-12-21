@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Replaces the opaque vanilla container plate with a translucent glass panel.
- * Slot rendering and all interaction logic remain vanilla.
+ * Заменяет стандартную панель контейнера стеклянной подложкой.
+ * Отрисовка предметов и обработка слотов остаются ванильными.
  */
 @Mixin(HandledScreen.class)
 public abstract class HandledScreenMixin {
@@ -33,7 +33,7 @@ public abstract class HandledScreenMixin {
     }
 
     @Redirect(
-        method = "renderMain",
+        method = "render",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/client/gui/screen/ingame/HandledScreen;drawBackground(Lnet/minecraft/client/gui/DrawContext;FII)V"
@@ -47,7 +47,6 @@ public abstract class HandledScreenMixin {
         int width = backgroundWidth + 14;
         int height = backgroundHeight + 14;
 
-        // Soft shadow, cool frosted tint, and a restrained glass rim.
         roundedFill(context, left + 2, top + 3, width, height, 11, 0x40202D3C);
         roundedFill(context, left, top, width, height, 11, 0xA83A5268);
         roundedFill(context, left + 1, top + 1, width - 2, height - 2, 10, 0x263F5B73);
