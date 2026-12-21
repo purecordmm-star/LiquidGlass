@@ -26,7 +26,7 @@ public abstract class HandledScreenMixin {
         // Soft neutral glass; intentionally low contrast to keep item icons clear.
         roundedPanel(context, x - 1, y - 1, 18, 18, 3, 0x665B6875);
         // A very subtle upper edge gives the surface a glass-like highlight.
-        context.fill(x + 3, y, x + 14, y + 1, 0x269FFFFFF);
+        context.fill(x + 3, y, x + 14, y + 1, 0x29FFFFFF);
         // Fine neutral outline, without neon or glow.
         roundedOutline(context, x - 1, y - 1, 18, 18, 3, 0x3FFFFFFF);
     }
