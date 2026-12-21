@@ -15,15 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(HandledScreen.class)
 public abstract class HandledScreenMixin {
-    @Inject(
-        method = "drawSlot",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/screen/ingame/HandledScreen;drawItem(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V",
-            shift = At.Shift.BEFORE,
-            ordinal = 0
-        )
-    )
+    @Inject(method = "drawSlot", at = @At("HEAD"))
     private void liquidglass$drawGlassSlot(DrawContext context, Slot slot,
                                            int mouseX, int mouseY,
                                            CallbackInfo ci) {
