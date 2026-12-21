@@ -1,17 +1,32 @@
 # LiquidGlass
 
-A Fabric client-side visual mod for Minecraft Java Edition 1.21.11.
+A client-side Fabric mod for Minecraft Java Edition 1.21.11.
 
-## Design goals
+## Visual scope
 
-- Frosted, translucent glass styling for inventory slots, the hotbar and item tooltips.
-- Preserve vanilla item colors, fonts, hearts, hunger, armor and the rest of the HUD.
-- Keep item icons clear and readable during PvP.
+LiquidGlass is intended to restyle only inventory/container slots, the hotbar item-slot surfaces and item tooltip panels. Vanilla item icons, item colors, text, fonts, hearts, armor, hunger, recipes, slot interactions and container logic are not intentionally changed.
+
+The shared handled-screen hook covers vanilla screens such as the player inventory, crafting table, chests, furnaces, blast furnace, smoker, anvil, grindstone, smithing table, brewing stand, hopper and dispenser/dropper screens.
 
 ## Build
 
-Use Java 21 and run `./gradlew build` (Windows: `gradlew.bat build`). The distributable mod JAR is created in `build/libs/`.
+Requirements: Java 21.
 
-## Status
+```sh
+gradle build
+```
 
-Project setup in progress. The GitHub Actions workflow will build the mod on pushes and pull requests.
+The mod JAR is written to `build/libs/`. GitHub Actions also packages the JAR into a ZIP artifact named `LiquidGlass-1.21.11-Fabric`.
+
+## Current implementation status
+
+- [x] Fabric client mod project and metadata
+- [x] Shared slot-surface rendering hook for handled screens
+- [x] Hotbar item-slot surface hook
+- [x] Tooltip panel rendering hook (requires in-game visual verification)
+- [x] CI build and ZIP artifact packaging
+- [ ] Runtime verification in Minecraft 1.21.11
+- [ ] Visual tuning for readability and PvP
+- [ ] Test matrix for all vanilla container types
+
+A successful Gradle build confirms compilation and packaging only. It does not by itself prove that every mixin behaves correctly in a live Minecraft client. Please report any rendering issue with the screen name and a screenshot so it can be reproduced.
