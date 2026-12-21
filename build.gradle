@@ -12,6 +12,7 @@ base {
 
 loom {
     mixin {
+        useLegacyMixinAp = true
         defaultRefmapName = "liquidglass-refmap.json"
     }
 }
