@@ -33,7 +33,7 @@ public abstract class HandledScreenMixin {
     }
 
     @Redirect(
-        method = "render",
+        method = "renderMain",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/client/gui/screen/ingame/HandledScreen;drawBackground(Lnet/minecraft/client/gui/DrawContext;FII)V"
