@@ -2,6 +2,12 @@
   "required": true,
   "package": "dev.liquidglass.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["HandledScreenMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "client": [
+    "HandledScreenMixin",
+    "InGameHudMixin",
+    "DrawContextMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }
