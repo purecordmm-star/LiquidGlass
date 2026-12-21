@@ -1,5 +1,9 @@
 name: Build LiquidGlass
 
+concurrency:
+  group: liquidglass-build-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [ main ]
