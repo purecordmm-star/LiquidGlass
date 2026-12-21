@@ -3,13 +3,12 @@
   "id": "liquidglass",
   "version": "${version}",
   "name": "Liquid Glass",
-  "description": "A subtle frosted-glass interface treatment for the inventory, hotbar and item tooltips.",
+  "description": "A subtle frosted-glass interface treatment for vanilla container screens, inventory, hotbar and item tooltips.",
   "authors": ["LiquidGlass"],
   "license": "MIT",
   "environment": "client",
-  "entrypoints": {
-    "client": ["dev.liquidglass.client.LiquidGlassClient"]
-  },
+  "entrypoints": { "client": ["dev.liquidglass.client.LiquidGlassClient"] },
+  "mixins": ["liquidglass.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "1.21.11",
